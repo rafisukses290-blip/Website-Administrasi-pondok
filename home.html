@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Amelia Homestay Kuningan – Penginapan Premium & Nyaman</title>
+  <meta name="description" content="Grand Amelia Homestay Kuningan – Pilihan akomodasi premium di Kabupaten Kuningan. Fasilitas lengkap, pelayanan terbaik, lokasi strategis. Booking sekarang!" />
+  <meta name="keywords" content="homestay kuningan, penginapan kuningan, hotel kuningan, grand amelia, akomodasi premium kuningan" />
+  <meta name="author" content="Grand Amelia Homestay" />
+  <meta property="og:title" content="Grand Amelia Homestay Kuningan – Penginapan Premium" />
+  <meta property="og:description" content="Nikmati pengalaman menginap yang nyaman dan berkesan di Grand Amelia Homestay Kuningan." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://grandameliahomestay.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+    :root {
+      --navy: #0d1b2a;
+      --navy-mid: #1a2f4a;
+      --navy-light: #243b55;
+      --gold: #c9a84c;
+      --gold-light: #e4c46a;
+      --gold-pale: #f5e6c0;
+      --white: #ffffff;
+      --off-white: #f8f6f2;
+      --gray-100: #f1ede8;
+      --gray-200: #e2d9cc;
+      --gray-400: #9a8c7e;
+      --gray-600: #5a5248;
+      --text-dark: #1a1410;
+      --text-mid: #3d342a;
+      --text-light: #7a6f64;
+      --glass-bg: rgba(255,255,255,0.12);
+      --glass-border: rgba(255,255,255,0.2);
+      --shadow-soft: 0 4px 32px rgba(13,27,42,0.10);
+      --shadow-med: 0 8px 48px rgba(13,27,42,0.16);
+      --shadow-hard: 0 16px 64px rgba(13,27,42,0.22);
+      --shadow-gold: 0 8px 32px rgba(201,168,76,0.25);
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 40px;
+      --transition: 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+      --font-display: 'Playfair Display', serif;
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-sans: 'Jost', sans-serif;
+    }
+    [data-theme="dark"] {
+      --off-white: #0d1b2a;
+      --gray-100: #1a2f4a;
+      --gray-200: #243b55;
+      --text-dark: #f5e6c0;
+      --text-mid: #e2d9cc;
+      --text-light: #9a8c7e;
+      --white: #0d1b2a;
+      --glass-bg: rgba(13,27,42,0.7);
+      --shadow-soft: 0 4px 32px rgba(0,0,0,0.4);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: var(--font-sans); background: var(--off-white); color: var(--text-dark); overflow-x: hidden; }
+
+    /* ── LOADING SCREEN ── */
+    #loading-screen {
+      position: fixed; inset: 0; background: var(--navy); z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    #loading-screen.hide { opacity: 0; pointer-events: none; transform: translateY(-100%); }
+    .loader-logo { font-family: var(--font-display); font-size: 2.2rem; color: var(--gold); font-weight: 700; letter-spacing: 2px; margin-bottom: 1.5rem; }
+    .loader-logo span { color: var(--white); font-weight: 300; }
+    .loader-bar-wrap { width: 220px; height: 2px; background: rgba(255,255,255,0.15); border-radius: 99px; overflow: hidden; }
+    .loader-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 99px; animation: loadbar 2s ease-out forwards; }
+    .loader-text { margin-top: 1rem; font-family: var(--font-sans); font-size: 0.75rem; color: rgba(255,255,255,0.4); letter-spacing: 4px; text-transform: uppercase; }
+    @keyframes loadbar { 0%{width:0} 100%{width:100%} }
+
+    /* ── NAVBAR ── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 1.2rem 2rem; display: flex; align-items: center; justify-content: space-between;
+      transition: all 0.5s ease; background: transparent;
+    }
+    #navbar.scrolled {
+      background: rgba(13,27,42,0.96); backdrop-filter: blur(20px);
+      padding: 0.8rem 2rem; box-shadow: 0 4px 32px rgba(0,0,0,0.3);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+    .nav-logo-icon { width: 44px; height: 44px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--navy); flex-shrink: 0; }
+    .nav-logo-text { line-height: 1.1; }
+    .nav-logo-text .main { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--white); letter-spacing: 0.5px; }
+    .nav-logo-text .sub { font-family: var(--font-sans); font-size: 0.62rem; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; font-weight: 300; }
+    .nav-menu { display: flex; align-items: center; gap: 0.1rem; list-style: none; }
+    .nav-menu a { font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500; color: rgba(255,255,255,0.8); text-decoration: none; padding: 0.4rem 0.65rem; letter-spacing: 0.5px; text-transform: uppercase; transition: color 0.3s; position: relative; }
+    .nav-menu a::after { content:''; position: absolute; bottom: -2px; left: 50%; right: 50%; height: 1px; background: var(--gold); transition: all 0.3s; }
+    .nav-menu a:hover { color: var(--gold); }
+    .nav-menu a:hover::after { left: 0.65rem; right: 0.65rem; }
+    .nav-actions { display: flex; align-items: center; gap: 0.8rem; }
+    .btn-nav-book { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); font-family: var(--font-sans); font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 0.6rem 1.4rem; border: none; border-radius: 4px; cursor: pointer; transition: all 0.3s; text-decoration: none; }
+    .btn-nav-book:hover { transform: translateY(-2px); box-shadow: var(--shadow-gold); }
+    .btn-dark-mode { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.7); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 0.85rem; transition: all 0.3s; display: flex; align-items: center; justify-content: center; }
+    .btn-dark-mode:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .hamburger span { width: 26px; height: 2px; background: var(--white); transition: all 0.3s; display: block; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu { display: none; position: fixed; top: 0; right: -100%; width: 80%; max-width: 320px; height: 100vh; background: var(--navy); z-index: 999; padding: 6rem 2rem 2rem; transition: right 0.4s cubic-bezier(0.25,0.46,0.45,0.94); overflow-y: auto; }
+    .mobile-menu.open { right: 0; box-shadow: -8px 0 48px rgba(0,0,0,0.5); }
+    .mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 0; }
+    .mobile-menu ul li a { display: block; font-family: var(--font-sans); font-size: 0.95rem; font-weight: 500; color: rgba(255,255,255,0.8); text-decoration: none; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); letter-spacing: 1px; text-transform: uppercase; transition: color 0.3s; }
+    .mobile-menu ul li a:hover { color: var(--gold); padding-left: 0.5rem; }
+    .mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 998; }
+    .mobile-overlay.open { display: block; }
+
+    /* ── HERO SECTION ── */
+    #hero {
+      position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; background: var(--navy);
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #0d1b2a 0%, #1a2f4a 40%, #0f2236 70%, #0d1b2a 100%);
+    }
+    .hero-pattern {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image: repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+      background-size: 20px 20px;
+    }
+    .hero-orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+    .hero-orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(201,168,76,0.18) 0%, transparent 70%); top: -100px; right: -100px; animation: orbFloat 8s ease-in-out infinite; }
+    .hero-orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(26,47,74,0.6) 0%, transparent 70%); bottom: -50px; left: -50px; animation: orbFloat 10s ease-in-out infinite reverse; }
+    @keyframes orbFloat { 0%,100%{transform:translate(0,0)} 50%{transform:translate(30px,-30px)} }
+    .hero-content { position: relative; z-index: 2; text-align: center; padding: 8rem 1.5rem 4rem; max-width: 900px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3); border-radius: 99px; padding: 0.4rem 1.2rem; font-family: var(--font-sans); font-size: 0.7rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+    .hero-badge i { font-size: 0.65rem; }
+    .hero-title { font-family: var(--font-display); font-size: clamp(2.4rem, 6vw, 5rem); font-weight: 700; color: var(--white); line-height: 1.15; margin-bottom: 1.2rem; }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-subtitle { font-family: var(--font-serif); font-size: clamp(1.05rem, 2.2vw, 1.35rem); color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 2.5rem; font-weight: 300; max-width: 680px; margin-left: auto; margin-right: auto; }
+    .hero-buttons { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem; }
+    .btn-primary { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 1rem 2.2rem; border: none; border-radius: 4px; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(201,168,76,0.4); }
+    .btn-outline { background: transparent; color: var(--white); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 1rem 2.2rem; border: 1px solid rgba(255,255,255,0.4); border-radius: 4px; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+    .hero-search-form {
+      background: rgba(255,255,255,0.1); backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius-md);
+      padding: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; justify-content: center;
+      max-width: 800px; margin: 0 auto;
+    }
+    .search-field { display: flex; flex-direction: column; gap: 0.4rem; flex: 1; min-width: 160px; }
+    .search-field label { font-family: var(--font-sans); font-size: 0.65rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+    .search-field input, .search-field select {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: var(--white);
+      font-family: var(--font-sans); font-size: 0.85rem; padding: 0.65rem 0.9rem; border-radius: var(--radius-sm);
+      outline: none; transition: border-color 0.3s; width: 100%;
+    }
+    .search-field input::placeholder { color: rgba(255,255,255,0.4); }
+    .search-field select option { background: var(--navy); color: var(--white); }
+    .search-field input:focus, .search-field select:focus { border-color: var(--gold); }
+    .btn-search { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 0.75rem 1.8rem; border: none; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.3s; white-space: nowrap; display: flex; align-items: center; gap: 0.5rem; }
+    .btn-search:hover { transform: translateY(-2px); box-shadow: var(--shadow-gold); }
+    .hero-scroll-indicator { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.5rem; animation: bounce 2s infinite; }
+    .hero-scroll-indicator span { font-family: var(--font-sans); font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, transparent, var(--gold)); }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+    .hero-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-top: 2rem; }
+    .hero-stat { text-align: center; }
+    .hero-stat .num { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--gold); }
+    .hero-stat .lbl { font-family: var(--font-sans); font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 0.2rem; }
+
+    /* ── SECTION GENERIC ── */
+    section { padding: 6rem 0; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-eyebrow { display: inline-block; font-family: var(--font-sans); font-size: 0.65rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+    .section-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--text-dark); line-height: 1.2; margin-bottom: 1rem; }
+    .section-desc { font-family: var(--font-serif); font-size: 1.1rem; color: var(--text-light); line-height: 1.8; max-width: 620px; margin: 0 auto; }
+    .divider-gold { width: 60px; height: 2px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); margin: 1.2rem auto 0; border-radius: 99px; }
+
+    /* ── ABOUT SECTION ── */
+    #about { background: var(--off-white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-visual { position: relative; }
+    .about-img-main { width: 100%; height: 480px; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-hard); background: linear-gradient(135deg, var(--navy-mid), var(--navy)); display: flex; align-items: center; justify-content: center; font-size: 5rem; color: var(--gold); }
+    .about-badge-float { position: absolute; bottom: 2rem; right: -1.5rem; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); border-radius: var(--radius-md); padding: 1.2rem 1.5rem; box-shadow: var(--shadow-gold); text-align: center; }
+    .about-badge-float .big { font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; line-height: 1; }
+    .about-badge-float .small { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 600; letter-spacing: 1px; margin-top: 0.3rem; }
+    .about-content { padding-left: 1rem; }
+    .about-content p { font-family: var(--font-serif); font-size: 1.05rem; color: var(--text-mid); line-height: 1.85; margin-bottom: 1.5rem; }
+    .values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0; }
+    .value-item { display: flex; align-items: flex-start; gap: 0.7rem; padding: 1rem; background: var(--gray-100); border-radius: var(--radius-sm); border-left: 3px solid var(--gold); }
+    .value-item i { color: var(--gold); font-size: 1.1rem; margin-top: 0.1rem; flex-shrink: 0; }
+    .value-item div .vt { font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; color: var(--text-dark); letter-spacing: 0.5px; }
+    .value-item div .vs { font-family: var(--font-sans); font-size: 0.72rem; color: var(--text-light); margin-top: 0.2rem; }
+    .stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; margin-top: 2rem; }
+    .stat-box { text-align: center; padding: 1.2rem 0.8rem; background: var(--white); border-radius: var(--radius-md); box-shadow: var(--shadow-soft); border-bottom: 3px solid var(--gold); }
+    .stat-box .n { font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; color: var(--navy); }
+    .stat-box .l { font-family: var(--font-sans); font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-light); margin-top: 0.3rem; }
+
+    /* ── ROOMS SECTION ── */
+    #rooms { background: var(--gray-100); }
+    .rooms-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 3rem; }
+    .room-tab { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 0.6rem 1.5rem; border: 1px solid var(--gray-200); border-radius: 99px; cursor: pointer; background: var(--white); color: var(--text-mid); transition: all 0.3s; }
+    .room-tab.active, .room-tab:hover { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+    .rooms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 2rem; }
+    .room-card { background: var(--white); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-soft); transition: all 0.4s; position: relative; }
+    .room-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hard); }
+    .room-img { width: 100%; height: 220px; object-fit: cover; background: linear-gradient(135deg, var(--navy-mid), var(--navy-light)); display: flex; align-items: center; justify-content: center; font-size: 3.5rem; color: var(--gold); position: relative; overflow: hidden; }
+    .room-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(13,27,42,0.5)); }
+    .room-badge { position: absolute; top: 1rem; right: 1rem; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); font-family: var(--font-sans); font-size: 0.65rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 99px; z-index: 2; }
+    .room-body { padding: 1.5rem; }
+    .room-name { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.4rem; }
+    .room-price { font-family: var(--font-sans); font-size: 0.7rem; color: var(--text-light); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem; }
+    .room-price strong { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--gold); }
+    .room-price strong::before { content: 'Rp '; }
+    .room-features { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
+    .room-feat { display: inline-flex; align-items: center; gap: 0.3rem; font-family: var(--font-sans); font-size: 0.68rem; color: var(--text-light); background: var(--gray-100); padding: 0.25rem 0.6rem; border-radius: 99px; }
+    .room-feat i { color: var(--gold); font-size: 0.6rem; }
+    .room-capacity { font-family: var(--font-sans); font-size: 0.7rem; color: var(--text-light); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.4rem; }
+    .room-capacity i { color: var(--gold); }
+    .room-actions { display: flex; gap: 0.6rem; }
+    .btn-room-book { flex: 1; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 0.7rem 1rem; border: none; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.3s; }
+    .btn-room-book:hover { box-shadow: var(--shadow-gold); transform: translateY(-1px); }
+    .btn-room-detail { flex: 1; background: transparent; color: var(--navy); font-family: var(--font-sans); font-size: 0.72rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 0.7rem 1rem; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); cursor: pointer; transition: all 0.3s; }
+    .btn-room-detail:hover { border-color: var(--navy); background: var(--navy); color: var(--white); }
+
+    /* ── FACILITIES ── */
+    #facilities { background: var(--off-white); }
+    .facilities-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; }
+    .facility-card { text-align: center; padding: 2rem 1.5rem; background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); transition: all 0.4s; border: 1px solid transparent; cursor: default; }
+    .facility-card:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: var(--shadow-gold); }
+    .facility-icon { width: 64px; height: 64px; background: linear-gradient(135deg, var(--navy), var(--navy-mid)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem; font-size: 1.4rem; color: var(--gold); transition: all 0.4s; }
+    .facility-card:hover .facility-icon { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); transform: rotate(10deg) scale(1.1); }
+    .facility-name { font-family: var(--font-sans); font-size: 0.82rem; font-weight: 700; color: var(--text-dark); letter-spacing: 0.5px; }
+    .facility-desc { font-family: var(--font-sans); font-size: 0.7rem; color: var(--text-light); margin-top: 0.3rem; line-height: 1.5; }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--navy); }
+    #gallery .section-title { color: var(--white); }
+    #gallery .section-desc { color: rgba(255,255,255,0.55); }
+    .gallery-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 2rem; }
+    .filter-btn { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 0.5rem 1.2rem; border: 1px solid rgba(255,255,255,0.2); border-radius: 99px; cursor: pointer; background: transparent; color: rgba(255,255,255,0.6); transition: all 0.3s; }
+    .filter-btn.active, .filter-btn:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4,1fr); grid-auto-rows: 200px; gap: 1rem; }
+    .gallery-item { overflow: hidden; border-radius: var(--radius-md); cursor: pointer; position: relative; transition: all 0.4s; }
+    .gallery-item.wide { grid-column: span 2; }
+    .gallery-item.tall { grid-row: span 2; }
+    .gallery-item-inner { width: 100%; height: 100%; background: linear-gradient(135deg, var(--navy-mid), var(--navy-light)); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: var(--gold); transition: transform 0.5s; }
+    .gallery-item:hover .gallery-item-inner { transform: scale(1.08); }
+    .gallery-overlay { position: absolute; inset: 0; background: rgba(13,27,42,0.6); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay i { font-size: 1.5rem; color: var(--white); }
+    .gallery-label { position: absolute; bottom: 0.8rem; left: 1rem; font-family: var(--font-sans); font-size: 0.65rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+
+    /* ── VIRTUAL TOUR ── */
+    #virtual-tour { background: var(--gray-100); }
+    .tour-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .tour-video-frame { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-hard); aspect-ratio: 16/9; background: var(--navy); display: flex; align-items: center; justify-content: center; position: relative; }
+    .tour-play-btn { width: 80px; height: 80px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--navy); cursor: pointer; transition: all 0.3s; z-index: 2; border: none; }
+    .tour-play-btn:hover { transform: scale(1.1); box-shadow: var(--shadow-gold); }
+    .tour-content .section-header { text-align: left; }
+    .tour-content .divider-gold { margin-left: 0; }
+    .tour-content p { font-family: var(--font-serif); font-size: 1.05rem; color: var(--text-mid); line-height: 1.85; margin: 1.5rem 0; }
+
+    /* ── PROMOS ── */
+    #promos { background: var(--off-white); }
+    .promos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 2rem; }
+    .promo-card { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-soft); transition: all 0.4s; position: relative; }
+    .promo-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hard); }
+    .promo-head { padding: 2rem; background: linear-gradient(135deg, var(--navy), var(--navy-light)); color: var(--white); }
+    .promo-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+    .promo-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--white); margin-bottom: 0.4rem; }
+    .promo-discount { display: inline-block; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); font-family: var(--font-sans); font-size: 0.75rem; font-weight: 800; letter-spacing: 1px; padding: 0.3rem 0.9rem; border-radius: 99px; margin-top: 0.5rem; }
+    .promo-body { padding: 1.5rem; background: var(--white); }
+    .promo-desc { font-family: var(--font-sans); font-size: 0.82rem; color: var(--text-mid); line-height: 1.6; margin-bottom: 1rem; }
+    .promo-validity { font-family: var(--font-sans); font-size: 0.68rem; color: var(--text-light); letter-spacing: 1px; }
+    .promo-validity i { color: var(--gold); margin-right: 0.3rem; }
+    .promo-ribbon { position: absolute; top: 1.2rem; right: -0.8rem; background: #e74c3c; color: var(--white); font-family: var(--font-sans); font-size: 0.6rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 0.3rem 1.2rem; border-radius: 2px; box-shadow: 2px 2px 6px rgba(0,0,0,0.3); }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--gray-100); }
+    .testimonials-slider { position: relative; overflow: hidden; }
+    .testimonials-track { display: flex; transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .testimonial-slide { min-width: 100%; padding: 0 1rem; }
+    .testimonials-inner { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
+    .testimonial-card { background: var(--white); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-soft); position: relative; }
+    .testimonial-card::before { content: '"'; position: absolute; top: 1rem; right: 1.5rem; font-family: var(--font-display); font-size: 5rem; color: var(--gold); opacity: 0.15; line-height: 1; }
+    .stars { display: flex; gap: 0.2rem; margin-bottom: 1rem; }
+    .stars i { color: var(--gold); font-size: 0.85rem; }
+    .testi-text { font-family: var(--font-serif); font-size: 0.98rem; color: var(--text-mid); line-height: 1.75; font-style: italic; margin-bottom: 1.5rem; }
+    .testi-person { display: flex; align-items: center; gap: 0.8rem; }
+    .testi-avatar { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, var(--navy), var(--navy-mid)); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: var(--gold); flex-shrink: 0; }
+    .testi-name { font-family: var(--font-sans); font-size: 0.82rem; font-weight: 700; color: var(--text-dark); }
+    .testi-role { font-family: var(--font-sans); font-size: 0.68rem; color: var(--text-light); margin-top: 0.1rem; }
+    .slider-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 2.5rem; }
+    .slider-btn { width: 44px; height: 44px; border-radius: 50%; background: var(--white); border: 1px solid var(--gray-200); color: var(--text-mid); font-size: 0.9rem; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; }
+    .slider-btn:hover { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+    .slider-dots { display: flex; gap: 0.4rem; }
+    .slider-dot { width: 8px; height: 8px; border-radius: 99px; background: var(--gray-200); cursor: pointer; transition: all 0.3s; }
+    .slider-dot.active { width: 24px; background: var(--gold); }
+
+    /* ── LOCATION ── */
+    #location { background: var(--off-white); }
+    .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .location-map { width: 100%; height: 400px; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-med); border: 1px solid var(--gray-200); }
+    .location-map iframe { width: 100%; height: 100%; border: none; }
+    .location-info { }
+    .location-detail-card { background: var(--white); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-soft); margin-bottom: 1.5rem; }
+    .loc-detail-row { display: flex; align-items: flex-start; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--gray-100); }
+    .loc-detail-row:last-child { border-bottom: none; }
+    .loc-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--navy), var(--navy-mid)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; color: var(--gold); flex-shrink: 0; }
+    .loc-text .lt { font-family: var(--font-sans); font-size: 0.68rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.2rem; }
+    .loc-text .lv { font-family: var(--font-sans); font-size: 0.85rem; color: var(--text-dark); line-height: 1.5; }
+    .location-btns { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .btn-loc { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 0.7rem 1.3rem; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.3s; text-decoration: none; border: none; }
+    .btn-loc-primary { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); }
+    .btn-loc-primary:hover { box-shadow: var(--shadow-gold); transform: translateY(-2px); }
+    .btn-loc-outline { background: transparent; color: var(--navy); border: 1px solid var(--gray-200); }
+    .btn-loc-outline:hover { border-color: var(--navy); background: var(--navy); color: var(--white); }
+
+    /* ── FAQ ── */
+    #faq { background: var(--gray-100); }
+    .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.8rem; }
+    .faq-item { background: var(--white); border-radius: var(--radius-md); box-shadow: var(--shadow-soft); overflow: hidden; border: 1px solid transparent; transition: border-color 0.3s; }
+    .faq-item.open { border-color: var(--gold); }
+    .faq-question { width: 100%; background: none; border: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.3rem 1.5rem; cursor: pointer; text-align: left; }
+    .faq-q-text { font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600; color: var(--text-dark); }
+    .faq-icon { width: 28px; height: 28px; background: var(--gray-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: var(--text-mid); transition: all 0.3s; flex-shrink: 0; }
+    .faq-item.open .faq-icon { background: var(--gold); color: var(--navy); transform: rotate(180deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .faq-answer-inner { padding: 0 1.5rem 1.3rem; font-family: var(--font-serif); font-size: 0.98rem; color: var(--text-mid); line-height: 1.75; }
+
+    /* ── BOOKING FORM ── */
+    #booking { background: var(--navy); }
+    #booking .section-title { color: var(--white); }
+    #booking .section-desc { color: rgba(255,255,255,0.55); }
+    .booking-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: center; }
+    .booking-info .bi-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--white); margin-bottom: 1rem; }
+    .booking-info p { font-family: var(--font-serif); font-size: 1rem; color: rgba(255,255,255,0.6); line-height: 1.8; margin-bottom: 1.5rem; }
+    .booking-contact-items { display: flex; flex-direction: column; gap: 0.8rem; }
+    .bci { display: flex; align-items: center; gap: 0.8rem; }
+    .bci-icon { width: 40px; height: 40px; background: rgba(255,255,255,0.08); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: var(--gold); flex-shrink: 0; }
+    .bci-text { font-family: var(--font-sans); font-size: 0.82rem; color: rgba(255,255,255,0.7); }
+    .bci-text strong { display: block; color: var(--white); margin-bottom: 0.1rem; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); }
+    .booking-form-card { background: rgba(255,255,255,0.06); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-xl); padding: 2.5rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-family: var(--font-sans); font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+    .form-group input, .form-group select, .form-group textarea {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: var(--white);
+      font-family: var(--font-sans); font-size: 0.85rem; padding: 0.75rem 1rem; border-radius: var(--radius-sm);
+      outline: none; transition: border-color 0.3s; width: 100%; resize: none;
+    }
+    .form-group input::placeholder, .form-group select::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.35); }
+    .form-group select option { background: var(--navy); color: var(--white); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); background: rgba(255,255,255,0.1); }
+    .btn-submit { width: 100%; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); font-family: var(--font-sans); font-size: 0.82rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 1rem; border: none; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.3s; margin-top: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+    .btn-submit:hover { box-shadow: 0 8px 32px rgba(201,168,76,0.4); transform: translateY(-2px); }
+    .form-note { text-align: center; font-family: var(--font-sans); font-size: 0.68rem; color: rgba(255,255,255,0.35); margin-top: 0.8rem; }
+    .form-success { display: none; text-align: center; padding: 2rem; }
+    .form-success .success-icon { font-size: 3rem; color: var(--gold); margin-bottom: 1rem; }
+    .form-success .success-title { font-family: var(--font-display); font-size: 1.5rem; color: var(--white); margin-bottom: 0.5rem; }
+    .form-success .success-desc { font-family: var(--font-sans); font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--off-white); }
+    .contact-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
+    .contact-card { text-align: center; padding: 2rem; background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); transition: all 0.4s; text-decoration: none; }
+    .contact-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-med); }
+    .contact-icon { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.3rem; }
+    .contact-icon.phone { background: linear-gradient(135deg, #0d1b2a, #1a2f4a); color: var(--gold); }
+    .contact-icon.wa { background: linear-gradient(135deg, #25d366, #128c7e); color: var(--white); }
+    .contact-icon.email { background: linear-gradient(135deg, #e74c3c, #c0392b); color: var(--white); }
+    .contact-icon.ig { background: linear-gradient(135deg, #833ab4, #fd1d1d, #f56040); color: var(--white); }
+    .contact-icon.fb { background: linear-gradient(135deg, #1877f2, #0056c7); color: var(--white); }
+    .contact-icon.tt { background: linear-gradient(135deg, #000, #333); color: var(--white); }
+    .contact-label { font-family: var(--font-sans); font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+    .contact-value { font-family: var(--font-sans); font-size: 0.85rem; color: var(--text-dark); font-weight: 500; }
+
+    /* ── FOOTER ── */
+    #footer { background: var(--navy); color: rgba(255,255,255,0.7); padding: 5rem 0 0; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 4rem; }
+    .footer-brand .nav-logo-text .main { font-size: 1.2rem; }
+    .footer-brand p { font-family: var(--font-serif); font-size: 0.95rem; color: rgba(255,255,255,0.5); line-height: 1.75; margin: 1.2rem 0; max-width: 280px; }
+    .footer-social { display: flex; gap: 0.6rem; margin-top: 1.2rem; }
+    .social-btn { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.6); font-size: 0.85rem; display: flex; align-items: center; justify-content: center; transition: all 0.3s; text-decoration: none; }
+    .social-btn:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); transform: translateY(-2px); }
+    .footer-col h4 { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-col ul li a { font-family: var(--font-sans); font-size: 0.82rem; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.3s; display: flex; align-items: center; gap: 0.4rem; }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-col ul li a::before { content: '›'; color: var(--gold); font-size: 1rem; }
+    .footer-hours { font-family: var(--font-sans); font-size: 0.8rem; color: rgba(255,255,255,0.55); line-height: 1.8; }
+    .footer-hours strong { color: rgba(255,255,255,0.8); font-weight: 600; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding: 1.5rem 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom p { font-family: var(--font-sans); font-size: 0.72rem; color: rgba(255,255,255,0.35); }
+    .footer-bottom span { color: var(--gold); }
+
+    /* ── FLOATING ELEMENTS ── */
+    .wa-float { position: fixed; bottom: 2rem; right: 2rem; z-index: 900; }
+    .wa-btn { width: 58px; height: 58px; background: linear-gradient(135deg, #25d366, #128c7e); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--white); text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.4); transition: all 0.3s; animation: waPulse 2s infinite; }
+    .wa-btn:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,0.5); }
+    @keyframes waPulse { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.4)} 50%{box-shadow:0 4px 32px rgba(37,211,102,0.7), 0 0 0 12px rgba(37,211,102,0.1)} }
+    .wa-tooltip { position: absolute; right: 70px; bottom: 10px; background: var(--navy); color: var(--white); font-family: var(--font-sans); font-size: 0.72rem; white-space: nowrap; padding: 0.5rem 0.9rem; border-radius: var(--radius-sm); opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    .wa-float:hover .wa-tooltip { opacity: 1; }
+    .back-top { position: fixed; bottom: 6rem; right: 2rem; z-index: 900; width: 44px; height: 44px; background: var(--navy); border: 1px solid rgba(255,255,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; color: var(--gold); cursor: pointer; transition: all 0.3s; opacity: 0; pointer-events: none; box-shadow: var(--shadow-med); }
+    .back-top.show { opacity: 1; pointer-events: all; }
+    .back-top:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); transform: translateY(-2px); }
+
+    /* ── AOS ANIMATION ── */
+    [data-aos] { opacity: 0; transition: opacity 0.7s ease, transform 0.7s ease; }
+    [data-aos="fade-up"] { transform: translateY(40px); }
+    [data-aos="fade-left"] { transform: translateX(40px); }
+    [data-aos="fade-right"] { transform: translateX(-40px); }
+    [data-aos="zoom-in"] { transform: scale(0.85); }
+    [data-aos].aos-animate { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-badge-float { right: 1rem; bottom: 1rem; }
+      .tour-wrap { grid-template-columns: 1fr; }
+      .booking-wrap { grid-template-columns: 1fr; }
+      .location-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: repeat(3,1fr); }
+      .testimonials-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-menu, .nav-actions { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 4rem 0; }
+      .hero-search-form { flex-direction: column; }
+      .stats-row { grid-template-columns: repeat(2,1fr); }
+      .values-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2,1fr); }
+      .gallery-item.wide { grid-column: span 1; }
+      .gallery-item.tall { grid-row: span 1; }
+      .contact-grid { grid-template-columns: repeat(2,1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .form-grid { grid-template-columns: 1fr; }
+      .rooms-grid { grid-template-columns: 1fr; }
+      .facilities-grid { grid-template-columns: repeat(2,1fr); }
+      .about-img-main { height: 280px; }
+      .about-content { padding-left: 0; }
+    }
+    @media (max-width: 480px) {
+      .hero-title { font-size: 2rem; }
+      .hero-stats { flex-wrap: wrap; gap: 1rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="loader-logo">Grand <span>Amelia</span></div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <p class="loader-text">Menyiapkan Pengalaman Premium...</p>
+</div>
+
+<!-- MOBILE OVERLAY -->
+<div class="mobile-overlay" id="mobile-overlay" onclick="closeMobileMenu()"></div>
+
+<!-- MOBILE MENU -->
+<nav class="mobile-menu" id="mobile-menu">
+  <ul>
+    <li><a href="#hero" onclick="closeMobileMenu()">Beranda</a></li>
+    <li><a href="#about" onclick="closeMobileMenu()">Tentang Kami</a></li>
+    <li><a href="#rooms" onclick="closeMobileMenu()">Kamar</a></li>
+    <li><a href="#facilities" onclick="closeMobileMenu()">Fasilitas</a></li>
+    <li><a href="#gallery" onclick="closeMobileMenu()">Galeri</a></li>
+    <li><a href="#promos" onclick="closeMobileMenu()">Promo</a></li>
+    <li><a href="#testimonials" onclick="closeMobileMenu()">Testimoni</a></li>
+    <li><a href="#location" onclick="closeMobileMenu()">Lokasi</a></li>
+    <li><a href="#faq" onclick="closeMobileMenu()">FAQ</a></li>
+    <li><a href="#contact" onclick="closeMobileMenu()">Kontak</a></li>
+    <li><a href="#booking" onclick="closeMobileMenu()" style="color:var(--gold)">Booking Sekarang</a></li>
+  </ul>
+</nav>
+
+<!-- NAVBAR -->
+<header id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon"><i class="fas fa-crown"></i></div>
+    <div class="nav-logo-text">
+      <div class="main">Grand Amelia</div>
+      <div class="sub">Homestay Kuningan</div>
+    </div>
+  </a>
+  <ul class="nav-menu">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#rooms">Kamar</a></li>
+    <li><a href="#facilities">Fasilitas</a></li>
+    <li><a href="#gallery">Galeri</a></li>
+    <li><a href="#promos">Promo</a></li>
+    <li><a href="#testimonials">Testimoni</a></li>
+    <li><a href="#location">Lokasi</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-dark-mode" id="darkModeBtn" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+    <a href="#booking" class="btn-nav-book">Booking Sekarang</a>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ████ HERO SECTION ████ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-content" id="hero-content">
+    <div class="hero-badge" data-aos="fade-up"><i class="fas fa-star"></i> Penginapan Premium Kuningan</div>
+    <h1 class="hero-title" data-aos="fade-up" style="transition-delay:0.1s">
+      Nikmati Pengalaman Menginap<br>yang <em>Nyaman & Berkesan</em>
+    </h1>
+    <p class="hero-subtitle" data-aos="fade-up" style="transition-delay:0.2s">
+      Rasakan kenyamanan menginap dengan fasilitas premium, pelayanan terbaik, dan lokasi strategis di Kabupaten Kuningan.
+    </p>
+    <div class="hero-buttons" data-aos="fade-up" style="transition-delay:0.3s">
+      <a href="#booking" class="btn-primary"><i class="fas fa-calendar-check"></i> Booking Sekarang</a>
+      <a href="#rooms" class="btn-outline"><i class="fas fa-door-open"></i> Lihat Kamar</a>
+    </div>
+    <div class="hero-search-form" data-aos="fade-up" style="transition-delay:0.4s">
+      <div class="search-field">
+        <label><i class="fas fa-sign-in-alt"></i> Check In</label>
+        <input type="date" id="s-checkin" />
+      </div>
+      <div class="search-field">
+        <label><i class="fas fa-sign-out-alt"></i> Check Out</label>
+        <input type="date" id="s-checkout" />
+      </div>
+      <div class="search-field">
+        <label><i class="fas fa-users"></i> Jumlah Tamu</label>
+        <select id="s-tamu">
+          <option value="1">1 Tamu</option>
+          <option value="2" selected>2 Tamu</option>
+          <option value="3">3 Tamu</option>
+          <option value="4">4 Tamu</option>
+          <option value="5+">5+ Tamu</option>
+        </select>
+      </div>
+      <button class="btn-search" onclick="searchRoom()"><i class="fas fa-search"></i> Cari Kamar</button>
+    </div>
+    <div class="hero-stats" data-aos="fade-up" style="transition-delay:0.5s">
+      <div class="hero-stat"><div class="num">50+</div><div class="lbl">Kamar Nyaman</div></div>
+      <div class="hero-stat"><div class="num">5000+</div><div class="lbl">Tamu Menginap</div></div>
+      <div class="hero-stat"><div class="num">4.9</div><div class="lbl">Rating Tamu</div></div>
+      <div class="hero-stat"><div class="num">2020</div><div class="lbl">Tahun Berdiri</div></div>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ████ ABOUT SECTION ████ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual" data-aos="fade-right">
+        <div class="about-img-main">
+          <i class="fas fa-building" style="opacity:0.3; font-size:7rem;"></i>
+        </div>
+        <div class="about-badge-float">
+          <div class="big">4.9</div>
+          <div class="small">⭐ Rating Tamu</div>
+        </div>
+      </div>
+      <div class="about-content" data-aos="fade-left">
+        <div class="section-header" style="text-align:left">
+          <span class="section-eyebrow">Tentang Kami</span>
+          <h2 class="section-title">Grand Amelia<br><em style="font-style:italic;color:var(--gold)">Homestay</em> Kuningan</h2>
+          <div class="divider-gold" style="margin-left:0"></div>
+        </div>
+        <p>Grand Amelia Homestay Kuningan merupakan pilihan akomodasi premium yang menawarkan kenyamanan, ketenangan, dan pelayanan terbaik bagi wisatawan maupun pelaku perjalanan bisnis.</p>
+        <p>Berlokasi strategis di Kabupaten Kuningan, homestay ini menghadirkan suasana menginap yang modern dengan fasilitas lengkap, desain elegan, serta akses mudah menuju berbagai destinasi wisata, pusat kuliner, dan fasilitas umum.</p>
+        <div class="values-grid">
+          <div class="value-item"><i class="fas fa-award"></i><div><div class="vt">Pelayanan Terbaik</div><div class="vs">Staf profesional & ramah 24 jam</div></div></div>
+          <div class="value-item"><i class="fas fa-gem"></i><div><div class="vt">Fasilitas Premium</div><div class="vs">Lengkap & berkualitas tinggi</div></div></div>
+          <div class="value-item"><i class="fas fa-map-marker-alt"></i><div><div class="vt">Lokasi Strategis</div><div class="vs">Dekat wisata & pusat kota</div></div></div>
+          <div class="value-item"><i class="fas fa-shield-alt"></i><div><div class="vt">Keamanan 24 Jam</div><div class="vs">CCTV & satpam terlatih</div></div></div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box"><div class="n" data-count="50">0</div><div class="l">Kamar Nyaman</div></div>
+          <div class="stat-box"><div class="n" data-count="5000">0</div><div class="l">Tamu Menginap</div></div>
+          <div class="stat-box"><div class="n" data-count-float="4.9">0</div><div class="l">Rating Bintang</div></div>
+          <div class="stat-box"><div class="n" data-count="2020">0</div><div class="l">Tahun Berdiri</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████ ROOMS SECTION ████ -->
+<section id="rooms">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-eyebrow">Pilihan Kamar</span>
+      <h2 class="section-title">Kamar & Suite Premium</h2>
+      <p class="section-desc">Nikmati kenyamanan di setiap kamar yang dirancang dengan detail mewah dan fasilitas lengkap untuk pengalaman menginap terbaik.</p>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="rooms-tabs" data-aos="fade-up">
+      <button class="room-tab active" onclick="filterRoom('all', this)">Semua Kamar</button>
+      <button class="room-tab" onclick="filterRoom('standard', this)">Standard</button>
+      <button class="room-tab" onclick="filterRoom('deluxe', this)">Deluxe</button>
+      <button class="room-tab" onclick="filterRoom('family', this)">Family</button>
+      <button class="room-tab" onclick="filterRoom('executive', this)">Executive</button>
+    </div>
+    <div class="rooms-grid" id="rooms-grid">
+      <!-- Standard Room -->
+      <div class="room-card" data-category="standard" data-aos="fade-up">
+        <div class="room-img">
+          <i class="fas fa-bed"></i>
+          <div class="room-badge">Standard</div>
+        </div>
+        <div class="room-body">
+          <h3 class="room-name">Standard Room</h3>
+          <div class="room-price">Mulai <strong>350.000</strong>/malam</div>
+          <div class="room-capacity"><i class="fas fa-users"></i> Kapasitas 2 Tamu</div>
+          <div class="room-features">
+            <span class="room-feat"><i class="fas fa-wifi"></i> WiFi</span>
+            <span class="room-feat"><i class="fas fa-tv"></i> Smart TV</span>
+            <span class="room-feat"><i class="fas fa-wind"></i> AC</span>
+            <span class="room-feat"><i class="fas fa-shower"></i> Water Heater</span>
+          </div>
+          <div class="room-actions">
+            <button class="btn-room-book" onclick="bookRoom('Standard Room')">Booking</button>
+            <button class="btn-room-detail" onclick="detailRoom('Standard Room')">Detail</button>
+          </div>
+        </div>
+      </div>
+      <!-- Deluxe Room -->
+      <div class="room-card" data-category="deluxe" data-aos="fade-up" style="transition-delay:0.1s">
+        <div class="room-img" style="background:linear-gradient(135deg,#1a3a5c,#2d5a8e)">
+          <i class="fas fa-star"></i>
+          <div class="room-badge">Deluxe</div>
+        </div>
+        <div class="room-body">
+          <h3 class="room-name">Deluxe Room</h3>
+          <div class="room-price">Mulai <strong>550.000</strong>/malam</div>
+          <div class="room-capacity"><i class="fas fa-users"></i> Kapasitas 2 Tamu</div>
+          <div class="room-features">
+            <span class="room-feat"><i class="fas fa-wifi"></i> WiFi</span>
+            <span class="room-feat"><i class="fas fa-tv"></i> Smart TV</span>
+            <span class="room-feat"><i class="fas fa-wind"></i> AC</span>
+            <span class="room-feat"><i class="fas fa-shower"></i> Water Heater</span>
+            <span class="room-feat"><i class="fas fa-coffee"></i> Mini Bar</span>
+          </div>
+          <div class="room-actions">
+            <button class="btn-room-book" onclick="bookRoom('Deluxe Room')">Booking</button>
+            <button class="btn-room-detail" onclick="detailRoom('Deluxe Room')">Detail</button>
+          </div>
+        </div>
+      </div>
+      <!-- Family Room -->
+      <div class="room-card" data-category="family" data-aos="fade-up" style="transition-delay:0.2s">
+        <div class="room-img" style="background:linear-gradient(135deg,#2c4a22,#4a7a35)">
+          <i class="fas fa-home"></i>
+          <div class="room-badge">Family</div>
+        </div>
+        <div class="room-body">
+          <h3 class="room-name">Family Room</h3>
+          <div class="room-price">Mulai <strong>750.000</strong>/malam</div>
+          <div class="room-capacity"><i class="fas fa-users"></i> Kapasitas 4–6 Tamu</div>
+          <div class="room-features">
+            <span class="room-feat"><i class="fas fa-wifi"></i> WiFi</span>
+            <span class="room-feat"><i class="fas fa-tv"></i> Smart TV</span>
+            <span class="room-feat"><i class="fas fa-wind"></i> AC</span>
+            <span class="room-feat"><i class="fas fa-shower"></i> Water Heater</span>
+            <span class="room-feat"><i class="fas fa-couch"></i> Ruang Keluarga</span>
+          </div>
+          <div class="room-actions">
+            <button class="btn-room-book" onclick="bookRoom('Family Room')">Booking</button>
+            <button class="btn-room-detail" onclick="detailRoom('Family Room')">Detail</button>
+          </div>
+        </div>
+      </div>
+      <!-- Executive Room -->
+      <div class="room-card" data-category="executive" data-aos="fade-up" style="transition-delay:0.3s">
+        <div class="room-img" style="background:linear-gradient(135deg,#4a2c00,#8a5a00)">
+          <i class="fas fa-crown"></i>
+          <div class="room-badge" style="background:linear-gradient(135deg,#ffd700,#ffec70);color:#2c1a00">Executive</div>
+        </div>
+        <div class="room-body">
+          <h3 class="room-name">Executive Room</h3>
+          <div class="room-price">Mulai <strong>1.200.000</strong>/malam</div>
+          <div class="room-capacity"><i class="fas fa-users"></i> Kapasitas 2 Tamu</div>
+          <div class="room-features">
+            <span class="room-feat"><i class="fas fa-wifi"></i> WiFi</span>
+            <span class="room-feat"><i class="fas fa-tv"></i> Smart TV</span>
+            <span class="room-feat"><i class="fas fa-wind"></i> AC</span>
+            <span class="room-feat"><i class="fas fa-shower"></i> Water Heater</span>
+            <span class="room-feat"><i class="fas fa-coffee"></i> Mini Bar</span>
+            <span class="room-feat"><i class="fas fa-bath"></i> Bathtub</span>
+            <span class="room-feat"><i class="fas fa-concierge-bell"></i> Butler</span>
+          </div>
+          <div class="room-actions">
+            <button class="btn-room-book" onclick="bookRoom('Executive Room')">Booking</button>
+            <button class="btn-room-detail" onclick="detailRoom('Executive Room')">Detail</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████ FACILITIES SECTION ████ -->
+<section id="facilities">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-eyebrow">Fasilitas Kami</span>
+      <h2 class="section-title">Fasilitas Lengkap & Premium</h2>
+      <p class="section-desc">Setiap fasilitas dirancang untuk memastikan kenyamanan dan kepuasan tamu selama menginap di Grand Amelia Homestay.</p>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="facilities-grid">
+      <div class="facility-card" data-aos="zoom-in"><div class="facility-icon"><i class="fas fa-wifi"></i></div><div class="facility-name">WiFi Gratis</div><div class="facility-desc">Internet cepat tersedia di seluruh area</div></div>
+      <div class="facility-card" data-aos="zoom-in" style="transition-delay:.05s"><div class="facility-icon"><i class="fas fa-tv"></i></div><div class="facility-name">Smart TV</div><div class="facility-desc">Layar besar dengan akses streaming</div></div>
+      <div class="facility-card" data-aos="zoom-in" style="transition-delay:.1s"><div class="facility-icon"><i class="fas fa-wind"></i></div><div class="facility-name">AC</div><div class="facility-desc">Pendingin udara berkualitas premium</div></div>
+      <div class="facility-card" data-aos="zoom-in" style="transition-delay:.15s"><div class="facility-icon"><i class="fas fa-shower"></i></div><div class="facility-name">Water Heater</div><div class="facility-desc">Air panas tersedia sepanjang hari</div></div>
+      <div class="facility-card" data-aos="zoom-in" style="transition-delay:.2s"><div class="facility-icon"><i class="fas fa-swimming-pool"></i></div><div class="facility-name">Kolam Renang</div><div class="facility-desc">Kolam renang outdoor yang luas</div></div>
+      <div class="facility-card" data-aos="zoom-in" style="transition-delay:.25s"><div class="facility-icon"><i class="fas fa-parking"></i></div><div class="facility-name">Area Parkir Luas</div><div class="facility-desc">Parkir aman dan luas untuk kendaraan</div></div>
+      <div class="facility-card" data-aos="zoom-in" style="transition-delay:.3s"><div class="facility-icon"><i class="fas fa-utensils"></i></div><div class="facility-name">Restoran</div><div class="facility-desc">Sajian kuliner pilihan yang lezat</div></div>
+      <div class="facility-card" data-aos="zoom-in" style="transition-delay:.35s"><div class="facility-icon"><i class="fas fa-briefcase"></i></div><div class="facility-name">Ruang Meeting</div><div class="facility-desc">Dilengkapi proyektor & whiteboard</div></div>
+      <div class="facility-card" data-aos="zoom-in" style="transition-delay:.4s"><div class="facility-icon"><i class="fas fa-tshirt"></i></div><div class="facility-name">Laundry</div><div class="facility-desc">Layanan cuci & antar cepat</div></div>
+      <div class="facility-card" data-aos="zoom-in" style="transition-delay:.45s"><div class="facility-icon"><i class="fas fa-shield-alt"></i></div><div class="facility-name">Keamanan 24 Jam</div><div class="facility-desc">Satpam terlatih siap melayani</div></div>
+      <div class="facility-card" data-aos="zoom-in" style="transition-delay:.5s"><div class="facility-icon"><i class="fas fa-video"></i></div><div class="facility-name">CCTV Area Publik</div><div class="facility-desc">Pengawasan ketat di seluruh area</div></div>
+      <div class="facility-card" data-aos="zoom-in" style="transition-delay:.55s"><div class="facility-icon"><i class="fas fa-broom"></i></div><div class="facility-name">Housekeeping</div><div class="facility-desc">Kebersihan kamar terjaga setiap hari</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ████ GALLERY SECTION ████ -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-eyebrow">Galeri Foto</span>
+      <h2 class="section-title">Pesona Grand Amelia</h2>
+      <p class="section-desc">Lihat keindahan dan kemewahan Grand Amelia Homestay Kuningan dari berbagai sudut pandang.</p>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="gallery-filter" data-aos="fade-up">
+      <button class="filter-btn active" onclick="filterGallery('all', this)">Semua</button>
+      <button class="filter-btn" onclick="filterGallery('kamar', this)">Kamar</button>
+      <button class="filter-btn" onclick="filterGallery('fasilitas', this)">Fasilitas</button>
+      <button class="filter-btn" onclick="filterGallery('restoran', this)">Restoran</button>
+      <button class="filter-btn" onclick="filterGallery('outdoor', this)">Area Outdoor</button>
+      <button class="filter-btn" onclick="filterGallery('kolam', this)">Kolam Renang</button>
+    </div>
+    <div class="gallery-grid" id="gallery-grid" data-aos="fade-up">
+      <div class="gallery-item wide" data-cat="kamar"><div class="gallery-item-inner"><i class="fas fa-bed" style="font-size:3rem;opacity:0.4"></i></div><div class="gallery-overlay"><i class="fas fa-expand"></i></div><div class="gallery-label">Executive Room</div></div>
+      <div class="gallery-item" data-cat="fasilitas"><div class="gallery-item-inner" style="background:linear-gradient(135deg,#1a3a5c,#2d5a8e)"><i class="fas fa-swimming-pool" style="font-size:2.5rem;opacity:0.4"></i></div><div class="gallery-overlay"><i class="fas fa-expand"></i></div><div class="gallery-label">Kolam Renang</div></div>
+      <div class="gallery-item tall" data-cat="outdoor"><div class="gallery-item-inner" style="background:linear-gradient(135deg,#1a3d1a,#2d6b2d)"><i class="fas fa-tree" style="font-size:2.5rem;opacity:0.4"></i></div><div class="gallery-overlay"><i class="fas fa-expand"></i></div><div class="gallery-label">Area Taman</div></div>
+      <div class="gallery-item" data-cat="kamar"><div class="gallery-item-inner" style="background:linear-gradient(135deg,#3a1a4a,#6a2d8e)"><i class="fas fa-star" style="font-size:2.5rem;opacity:0.4"></i></div><div class="gallery-overlay"><i class="fas fa-expand"></i></div><div class="gallery-label">Deluxe Room</div></div>
+      <div class="gallery-item" data-cat="restoran"><div class="gallery-item-inner" style="background:linear-gradient(135deg,#4a2c00,#8a5a00)"><i class="fas fa-utensils" style="font-size:2.5rem;opacity:0.4"></i></div><div class="gallery-overlay"><i class="fas fa-expand"></i></div><div class="gallery-label">Restoran</div></div>
+      <div class="gallery-item" data-cat="kamar"><div class="gallery-item-inner" style="background:linear-gradient(135deg,#2c4a22,#4a7a35)"><i class="fas fa-home" style="font-size:2.5rem;opacity:0.4"></i></div><div class="gallery-overlay"><i class="fas fa-expand"></i></div><div class="gallery-label">Family Room</div></div>
+      <div class="gallery-item" data-cat="fasilitas"><div class="gallery-item-inner" style="background:linear-gradient(135deg,#1a1a4a,#2d2d8e)"><i class="fas fa-briefcase" style="font-size:2.5rem;opacity:0.4"></i></div><div class="gallery-overlay"><i class="fas fa-expand"></i></div><div class="gallery-label">Meeting Room</div></div>
+      <div class="gallery-item" data-cat="kolam"><div class="gallery-item-inner" style="background:linear-gradient(135deg,#005f73,#0a9396)"><i class="fas fa-water" style="font-size:2.5rem;opacity:0.4"></i></div><div class="gallery-overlay"><i class="fas fa-expand"></i></div><div class="gallery-label">Kolam Dewasa</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ████ VIRTUAL TOUR ████ -->
+<section id="virtual-tour">
+  <div class="container">
+    <div class="tour-wrap">
+      <div class="tour-video-frame" data-aos="fade-right">
+        <div style="text-align:center;z-index:2">
+          <button class="tour-play-btn" onclick="openYoutube()"><i class="fas fa-play" style="margin-left:4px"></i></button>
+          <p style="color:rgba(255,255,255,0.5);font-size:0.75rem;margin-top:1rem;letter-spacing:2px;text-transform:uppercase">Tonton Video Tour</p>
+        </div>
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,var(--navy),var(--navy-mid));opacity:0.8"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:6rem;color:rgba(201,168,76,0.1)"><i class="fas fa-play-circle"></i></div>
+      </div>
+      <div class="tour-content" data-aos="fade-left">
+        <div class="section-header" style="text-align:left">
+          <span class="section-eyebrow">Virtual Tour</span>
+          <h2 class="section-title">Jelajahi Homestay<br>Kami <em style="color:var(--gold);font-style:italic">Secara Virtual</em></h2>
+          <div class="divider-gold" style="margin-left:0"></div>
+        </div>
+        <p>Sebelum memesan, Anda dapat menjelajahi setiap sudut Grand Amelia Homestay melalui video tour kami. Rasakan suasana dan kemewahan yang kami tawarkan secara virtual.</p>
+        <p>Dari kamar tidur yang elegan, fasilitas kolam renang, restoran, hingga area outdoor yang asri — semua tersedia dalam satu pandangan menyeluruh.</p>
+        <a href="#" class="btn-primary" onclick="openYoutube(); return false;"><i class="fas fa-play"></i> Tonton Sekarang</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████ PROMOS SECTION ████ -->
+<section id="promos">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-eyebrow">Penawaran Spesial</span>
+      <h2 class="section-title">Promo & Diskon Terbaik</h2>
+      <p class="section-desc">Dapatkan penawaran eksklusif dan diskon terbaik untuk pengalaman menginap yang tak terlupakan.</p>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="promos-grid">
+      <div class="promo-card" data-aos="fade-up">
+        <div class="promo-ribbon">Hot Deal</div>
+        <div class="promo-head"><div class="promo-icon">⚡</div><div class="promo-title">Flash Sale</div><div>Diskon up to</div><div class="promo-discount">50% OFF</div></div>
+        <div class="promo-body"><div class="promo-desc">Dapatkan penawaran terbatas untuk semua tipe kamar. Booking sekarang dan hemat lebih banyak!</div><div class="promo-validity"><i class="fas fa-clock"></i> Berlaku: 1 – 31 Juli 2025</div></div>
+      </div>
+      <div class="promo-card" data-aos="fade-up" style="transition-delay:0.1s">
+        <div class="promo-head" style="background:linear-gradient(135deg,#2c4a22,#4a7a35)"><div class="promo-icon">👨‍👩‍👧‍👦</div><div class="promo-title">Paket Keluarga</div><div>Hemat hingga</div><div class="promo-discount">30% OFF</div></div>
+        <div class="promo-body"><div class="promo-desc">Paket khusus keluarga dengan Family Room + sarapan gratis + welcome drink untuk seluruh anggota keluarga.</div><div class="promo-validity"><i class="fas fa-clock"></i> Berlaku: Sepanjang Tahun 2025</div></div>
+      </div>
+      <div class="promo-card" data-aos="fade-up" style="transition-delay:0.2s">
+        <div class="promo-head" style="background:linear-gradient(135deg,#4a0a2a,#8e1a5a)"><div class="promo-icon">💑</div><div class="promo-title">Paket Honeymoon</div><div>Diskon spesial</div><div class="promo-discount">25% OFF</div></div>
+        <div class="promo-body"><div class="promo-desc">Paket romantis untuk pasangan dengan dekorasi kamar, buket bunga, dinner romantis, dan late checkout gratis.</div><div class="promo-validity"><i class="fas fa-clock"></i> Berlaku: Sepanjang Tahun 2025</div></div>
+      </div>
+      <div class="promo-card" data-aos="fade-up" style="transition-delay:0.3s">
+        <div class="promo-head" style="background:linear-gradient(135deg,#1a3a5c,#2d5a8e)"><div class="promo-icon">🌴</div><div class="promo-title">Paket Liburan</div><div>Spesial</div><div class="promo-discount">20% OFF</div></div>
+        <div class="promo-body"><div class="promo-desc">Paket liburan lengkap termasuk akomodasi, sarapan, dan tur wisata ke objek wisata populer di Kuningan.</div><div class="promo-validity"><i class="fas fa-clock"></i> Berlaku: Liburan Sekolah</div></div>
+      </div>
+      <div class="promo-card" data-aos="fade-up" style="transition-delay:0.4s">
+        <div class="promo-head" style="background:linear-gradient(135deg,#3a2a00,#6a5000)"><div class="promo-icon">🎄</div><div class="promo-title">Diskon Musiman</div><div>Spesial hari besar</div><div class="promo-discount">35% OFF</div></div>
+        <div class="promo-body"><div class="promo-desc">Nikmati diskon spesial di hari-hari besar nasional. Rayakan momen istimewa bersama orang tersayang.</div><div class="promo-validity"><i class="fas fa-clock"></i> Berlaku: Hari Raya & Libur Nasional</div></div>
+      </div>
+      <div class="promo-card" data-aos="fade-up" style="transition-delay:0.5s">
+        <div class="promo-head" style="background:linear-gradient(135deg,#1a1a4a,#2d2d7a)"><div class="promo-icon">🎟️</div><div class="promo-title">Voucher Promo</div><div>Gratis voucher</div><div class="promo-discount">Bonus Rp 200.000</div></div>
+        <div class="promo-body"><div class="promo-desc">Dapatkan voucher bonus senilai Rp 200.000 untuk setiap pemesanan minimum 3 malam. Dapat digunakan di restoran atau laundry.</div><div class="promo-validity"><i class="fas fa-clock"></i> Berlaku: Terbatas</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████ TESTIMONIALS ████ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-eyebrow">Testimoni Tamu</span>
+      <h2 class="section-title">Apa Kata Tamu Kami</h2>
+      <p class="section-desc">Kepuasan tamu adalah prioritas utama kami. Ini yang mereka katakan setelah menginap di Grand Amelia Homestay.</p>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="testimonials-slider" data-aos="fade-up">
+      <div class="testimonials-track" id="testi-track">
+        <div class="testimonial-slide">
+          <div class="testimonials-inner">
+            <div class="testimonial-card">
+              <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              <p class="testi-text">"Pengalaman menginap yang luar biasa! Kamarnya bersih, nyaman, dan fasilitasnya sangat lengkap. Staff sangat ramah dan membantu. Pasti akan kembali lagi!"</p>
+              <div class="testi-person"><div class="testi-avatar"><i class="fas fa-user"></i></div><div><div class="testi-name">Budi Santoso</div><div class="testi-role">Tamu dari Bandung</div></div></div>
+            </div>
+            <div class="testimonial-card">
+              <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              <p class="testi-text">"Grand Amelia adalah pilihan terbaik untuk keluarga. Family Room sangat luas dan nyaman. Kolam renang dan restoran juga sangat memuaskan. Highly recommended!"</p>
+              <div class="testi-person"><div class="testi-avatar"><i class="fas fa-user"></i></div><div><div class="testi-name">Sari Dewi</div><div class="testi-role">Tamu dari Jakarta</div></div></div>
+            </div>
+            <div class="testimonial-card">
+              <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+              <p class="testi-text">"Saya sangat puas dengan pelayanan di Grand Amelia. Lokasi strategis, dekat dengan destinasi wisata Kuningan. Harga sangat terjangkau untuk fasilitas sebagus ini."</p>
+              <div class="testi-person"><div class="testi-avatar"><i class="fas fa-user"></i></div><div><div class="testi-name">Ahmad Fauzi</div><div class="testi-role">Tamu dari Cirebon</div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-slide">
+          <div class="testimonials-inner">
+            <div class="testimonial-card">
+              <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              <p class="testi-text">"Menginap untuk honeymoon dan sangat puas! Dekorasi kamar sangat romantis, pelayanan personal yang luar biasa. Grand Amelia membuat momen spesial kami semakin berkesan."</p>
+              <div class="testi-person"><div class="testi-avatar"><i class="fas fa-user"></i></div><div><div class="testi-name">Rina & Dimas</div><div class="testi-role">Tamu Honeymoon</div></div></div>
+            </div>
+            <div class="testimonial-card">
+              <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              <p class="testi-text">"Datang untuk keperluan bisnis dan sangat terkesan dengan Meeting Room yang lengkap. WiFi super cepat dan Executive Room yang mewah. Business trip jadi lebih produktif."</p>
+              <div class="testi-person"><div class="testi-avatar"><i class="fas fa-user"></i></div><div><div class="testi-name">Hendra Wijaya</div><div class="testi-role">Business Traveler</div></div></div>
+            </div>
+            <div class="testimonial-card">
+              <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              <p class="testi-text">"Sudah 3 kali menginap di Grand Amelia dan selalu memuaskan. Konsistensi pelayanan dan kebersihan yang terjaga membuat saya selalu kembali. Ini homestay terbaik di Kuningan!"</p>
+              <div class="testi-person"><div class="testi-avatar"><i class="fas fa-user"></i></div><div><div class="testi-name">Nurul Hidayah</div><div class="testi-role">Pelanggan Setia</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+      <div class="slider-dots" id="testi-dots">
+        <div class="slider-dot active" onclick="goSlide(0)"></div>
+        <div class="slider-dot" onclick="goSlide(1)"></div>
+      </div>
+      <button class="slider-btn" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ████ LOCATION SECTION ████ -->
+<section id="location">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-eyebrow">Temukan Kami</span>
+      <h2 class="section-title">Lokasi Strategis di Jantung<br>Kabupaten <em style="color:var(--gold);font-style:italic">Kuningan</em></h2>
+      <p class="section-desc">Grand Amelia Homestay berlokasi di kawasan yang nyaman, aman, dan mudah dijangkau. Dekat dengan pusat kota, tempat wisata, dan berbagai fasilitas umum.</p>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="location-grid">
+      <div data-aos="fade-right">
+        <div class="location-map">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.5!2d108.4796!3d-6.9768!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwNTgnMzYuNSJTIDEwOMKwMjgnNDYuNiJF!5e0!3m2!1sen!2sid!4v1640000000000!5m2!1sen!2sid" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+      <div data-aos="fade-left">
+        <div class="location-detail-card">
+          <div class="loc-detail-row">
+            <div class="loc-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="loc-text"><div class="lt">Alamat Lengkap</div><div class="lv">Jl. Grand Amelia Blk. M No.10, Kedungarum, Kecamatan Kuningan, Kabupaten Kuningan, Jawa Barat 45513</div></div>
+          </div>
+          <div class="loc-detail-row">
+            <div class="loc-icon"><i class="fas fa-phone"></i></div>
+            <div class="loc-text"><div class="lt">Telepon</div><div class="lv">+62 823-xxxx-xxxx</div></div>
+          </div>
+          <div class="loc-detail-row">
+            <div class="loc-icon"><i class="fab fa-whatsapp"></i></div>
+            <div class="loc-text"><div class="lt">WhatsApp</div><div class="lv">+62 823-xxxx-xxxx</div></div>
+          </div>
+          <div class="loc-detail-row">
+            <div class="loc-icon"><i class="fas fa-clock"></i></div>
+            <div class="loc-text"><div class="lt">Jam Operasional</div><div class="lv">Check-in: 14:00 WIB<br>Check-out: 12:00 WIB<br>Front Desk: 24 Jam</div></div>
+          </div>
+          <div class="loc-detail-row">
+            <div class="loc-icon"><i class="fas fa-car"></i></div>
+            <div class="loc-text"><div class="lt">Akses</div><div class="lv">5 menit dari pusat kota Kuningan, dekat wisata Cibulan, Linggarjati & Waduk Darma</div></div>
+          </div>
+        </div>
+        <div class="location-btns">
+          <a href="https://maps.google.com/?q=Grand+Amelia+Homestay+Kuningan" target="_blank" class="btn-loc btn-loc-primary"><i class="fas fa-directions"></i> Petunjuk Arah</a>
+          <a href="https://maps.google.com/?q=Grand+Amelia+Homestay+Kuningan" target="_blank" class="btn-loc btn-loc-outline"><i class="fas fa-map"></i> Lihat Lokasi</a>
+          <a href="#booking" class="btn-loc btn-loc-primary"><i class="fas fa-calendar-check"></i> Booking Sekarang</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████ FAQ SECTION ████ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-eyebrow">FAQ</span>
+      <h2 class="section-title">Pertanyaan yang Sering Ditanyakan</h2>
+      <p class="section-desc">Temukan jawaban atas pertanyaan umum seputar layanan dan fasilitas Grand Amelia Homestay Kuningan.</p>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="faq-list" data-aos="fade-up">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-q-text"><i class="fas fa-clock" style="color:var(--gold);margin-right:0.7rem"></i> Berapa jam check-in dan check-out?</span>
+          <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Check-in mulai pukul <strong>14:00 WIB</strong> dan check-out paling lambat pukul <strong>12:00 WIB</strong>. Early check-in dan late check-out dapat diatur sesuai ketersediaan, dengan biaya tambahan. Silakan hubungi kami terlebih dahulu.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-q-text"><i class="fas fa-wifi" style="color:var(--gold);margin-right:0.7rem"></i> Apakah tersedia WiFi gratis?</span>
+          <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Ya! WiFi berkecepatan tinggi tersedia <strong>gratis</strong> di seluruh area Grand Amelia Homestay, termasuk di kamar, lobi, restoran, dan area kolam renang. Tidak ada batasan kuota untuk tamu yang menginap.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-q-text"><i class="fas fa-parking" style="color:var(--gold);margin-right:0.7rem"></i> Apakah tersedia fasilitas parkir?</span>
+          <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Kami menyediakan <strong>area parkir luas</strong> yang dapat menampung mobil dan motor. Parkir tersedia <strong>gratis</strong> untuk semua tamu yang menginap, dengan keamanan 24 jam dan CCTV.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-q-text"><i class="fas fa-calendar-check" style="color:var(--gold);margin-right:0.7rem"></i> Bagaimana cara melakukan booking?</span>
+          <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Booking dapat dilakukan melalui beberapa cara: (1) <strong>Form Booking Online</strong> di website ini, (2) <strong>WhatsApp</strong> ke nomor +62 823-xxxx-xxxx, (3) <strong>Telepon</strong> langsung ke front desk kami, atau (4) datang langsung ke homestay. Booking dikonfirmasi setelah pembayaran DP minimal 50%.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-q-text"><i class="fas fa-users" style="color:var(--gold);margin-right:0.7rem"></i> Apakah menerima tamu rombongan?</span>
+          <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Ya, kami sangat menyambut <strong>tamu rombongan</strong> baik untuk keperluan wisata, seminar, outbound, maupun acara keluarga. Kami menyediakan <strong>paket khusus rombongan</strong> dengan harga dan fasilitas menarik. Hubungi kami untuk penawaran harga grup spesial.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-q-text"><i class="fas fa-utensils" style="color:var(--gold);margin-right:0.7rem"></i> Apakah sarapan termasuk dalam harga kamar?</span>
+          <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Sarapan <strong>tersedia</strong> di restoran kami dan termasuk dalam beberapa paket kamar (terutama paket keluarga dan executive). Silakan tanyakan saat melakukan booking untuk informasi lebih lanjut mengenai paket termasuk sarapan.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████ BOOKING SECTION ████ -->
+<section id="booking">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-eyebrow" style="color:var(--gold-light)">Reservasi Online</span>
+      <h2 class="section-title">Booking Kamar Sekarang</h2>
+      <p class="section-desc">Isi form di bawah ini dan kami akan segera menghubungi Anda untuk konfirmasi reservasi.</p>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="booking-wrap">
+      <div class="booking-info" data-aos="fade-right">
+        <h3 class="bi-title">Hubungi Kami Langsung</h3>
+        <p>Kami siap melayani Anda 24 jam. Dapatkan respon cepat melalui WhatsApp atau telepon langsung ke tim kami.</p>
+        <div class="booking-contact-items">
+          <div class="bci"><div class="bci-icon"><i class="fas fa-phone"></i></div><div class="bci-text"><strong>Telepon</strong>+62 823-xxxx-xxxx</div></div>
+          <div class="bci"><div class="bci-icon"><i class="fab fa-whatsapp"></i></div><div class="bci-text"><strong>WhatsApp</strong>+62 823-xxxx-xxxx</div></div>
+          <div class="bci"><div class="bci-icon"><i class="fas fa-envelope"></i></div><div class="bci-text"><strong>Email</strong>info@grandameliahomestay.com</div></div>
+          <div class="bci"><div class="bci-icon"><i class="fas fa-clock"></i></div><div class="bci-text"><strong>Jam Layanan</strong>Front Desk 24 Jam</div></div>
+          <div class="bci"><div class="bci-icon"><i class="fas fa-map-marker-alt"></i></div><div class="bci-text"><strong>Alamat</strong>Jl. Grand Amelia Blk. M No.10, Kedungarum, Kuningan, Jawa Barat 45513</div></div>
+        </div>
+        <div style="margin-top:2rem">
+          <a href="https://wa.me/62823xxxxxxxx" target="_blank" class="btn-primary"><i class="fab fa-whatsapp"></i> Chat WhatsApp Sekarang</a>
+        </div>
+      </div>
+      <div class="booking-form-card" data-aos="fade-left" id="booking-form-wrap">
+        <div class="form-grid" id="booking-form">
+          <div class="form-group">
+            <label>Nama Lengkap *</label>
+            <input type="text" id="f-nama" placeholder="Masukkan nama lengkap" required />
+          </div>
+          <div class="form-group">
+            <label>Nomor WhatsApp *</label>
+            <input type="tel" id="f-wa" placeholder="08xxxxxxxxxx" required />
+          </div>
+          <div class="form-group full">
+            <label>Email</label>
+            <input type="email" id="f-email" placeholder="email@contoh.com" />
+          </div>
+          <div class="form-group">
+            <label>Check In *</label>
+            <input type="date" id="f-checkin" required />
+          </div>
+          <div class="form-group">
+            <label>Check Out *</label>
+            <input type="date" id="f-checkout" required />
+          </div>
+          <div class="form-group">
+            <label>Jenis Kamar *</label>
+            <select id="f-kamar">
+              <option value="">Pilih Kamar</option>
+              <option value="Standard Room">Standard Room – Rp 350.000/malam</option>
+              <option value="Deluxe Room">Deluxe Room – Rp 550.000/malam</option>
+              <option value="Family Room">Family Room – Rp 750.000/malam</option>
+              <option value="Executive Room">Executive Room – Rp 1.200.000/malam</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Jumlah Tamu *</label>
+            <select id="f-tamu">
+              <option value="1">1 Tamu</option>
+              <option value="2" selected>2 Tamu</option>
+              <option value="3">3 Tamu</option>
+              <option value="4">4 Tamu</option>
+              <option value="5+">5+ Tamu</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Catatan Tambahan</label>
+            <textarea id="f-catatan" rows="3" placeholder="Permintaan khusus, kebutuhan tambahan, dll..."></textarea>
+          </div>
+        </div>
+        <button class="btn-submit" onclick="submitBooking()"><i class="fab fa-whatsapp"></i> Kirim via WhatsApp</button>
+        <p class="form-note">* Data Anda aman dan tidak akan disebarkan kepada pihak ketiga manapun.</p>
+        <div class="form-success" id="form-success">
+          <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+          <div class="success-title">Booking Terkirim!</div>
+          <div class="success-desc">Terima kasih! Kami akan segera menghubungi Anda melalui WhatsApp untuk konfirmasi reservasi.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████ CONTACT SECTION ████ -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-eyebrow">Hubungi Kami</span>
+      <h2 class="section-title">Selalu Siap Melayani Anda</h2>
+      <p class="section-desc">Hubungi kami melalui berbagai kanal komunikasi yang tersedia. Tim kami siap membantu 24 jam.</p>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="contact-grid" data-aos="fade-up">
+      <a href="tel:+6282300000000" class="contact-card">
+        <div class="contact-icon phone"><i class="fas fa-phone"></i></div>
+        <div class="contact-label">Telepon</div>
+        <div class="contact-value">+62 823-xxxx-xxxx</div>
+      </a>
+      <a href="https://wa.me/62823xxxxxxxx" target="_blank" class="contact-card">
+        <div class="contact-icon wa"><i class="fab fa-whatsapp"></i></div>
+        <div class="contact-label">WhatsApp</div>
+        <div class="contact-value">+62 823-xxxx-xxxx</div>
+      </a>
+      <a href="mailto:info@grandameliahomestay.com" class="contact-card">
+        <div class="contact-icon email"><i class="fas fa-envelope"></i></div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value">info@grandameliahomestay.com</div>
+      </a>
+      <a href="https://instagram.com/grandameliahomestay" target="_blank" class="contact-card">
+        <div class="contact-icon ig"><i class="fab fa-instagram"></i></div>
+        <div class="contact-label">Instagram</div>
+        <div class="contact-value">@grandameliahomestay</div>
+      </a>
+      <a href="https://facebook.com/grandameliahomestay" target="_blank" class="contact-card">
+        <div class="contact-icon fb"><i class="fab fa-facebook-f"></i></div>
+        <div class="contact-label">Facebook</div>
+        <div class="contact-value">Grand Amelia Homestay</div>
+      </a>
+      <a href="https://tiktok.com/@grandameliahomestay" target="_blank" class="contact-card">
+        <div class="contact-icon tt"><i class="fab fa-tiktok"></i></div>
+        <div class="contact-label">TikTok</div>
+        <div class="contact-value">@grandameliahomestay</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ████ FOOTER ████ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="text-decoration:none;display:inline-flex;gap:0.6rem;align-items:center;margin-bottom:0.5rem">
+          <div class="nav-logo-icon"><i class="fas fa-crown"></i></div>
+          <div class="nav-logo-text">
+            <div class="main" style="font-size:1.2rem">Grand Amelia</div>
+            <div class="sub">Homestay Kuningan</div>
+          </div>
+        </div>
+        <p>Pilihan akomodasi premium di Kabupaten Kuningan. Kenyamanan, ketenangan, dan pelayanan terbaik untuk setiap tamu.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#about">Tentang Kami</a></li>
+          <li><a href="#rooms">Kamar</a></li>
+          <li><a href="#facilities">Fasilitas</a></li>
+          <li><a href="#gallery">Galeri</a></li>
+          <li><a href="#promos">Promo</a></li>
+          <li><a href="#testimonials">Testimoni</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Layanan</h4>
+        <ul>
+          <li><a href="#booking">Booking Online</a></li>
+          <li><a href="#location">Lokasi</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Kontak</a></li>
+          <li><a href="#">Kebijakan Privasi</a></li>
+          <li><a href="#">Syarat & Ketentuan</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Jam Operasional</h4>
+        <div class="footer-hours">
+          <p><strong>Front Desk</strong><br>24 Jam / 7 Hari</p><br>
+          <p><strong>Check-in</strong><br>14:00 WIB</p><br>
+          <p><strong>Check-out</strong><br>12:00 WIB</p><br>
+          <p><strong>Restoran</strong><br>07:00 – 22:00 WIB</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 <span>Grand Amelia Homestay Kuningan</span>. Hak Cipta Dilindungi.</p>
+      <p>Jl. Grand Amelia Blk. M No.10, Kedungarum, Kec. Kuningan, Kab. Kuningan, Jawa Barat 45513</p>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<div class="wa-float">
+  <div class="wa-tooltip">Chat Admin WhatsApp</div>
+  <a href="https://wa.me/62823xxxxxxxx?text=Halo%20Grand%20Amelia%20Homestay,%20saya%20ingin%20bertanya%20tentang%20ketersediaan%20kamar." target="_blank" class="wa-btn">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</div>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button>
+
+<script>
+// ── LOADING SCREEN ──
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loading-screen').classList.add('hide');
+    initAOS();
+  }, 2200);
+});
+
+// ── NAVBAR SCROLL ──
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  const bt = document.getElementById('back-top');
+  if (window.scrollY > 80) { nav.classList.add('scrolled'); bt.classList.add('show'); }
+  else { nav.classList.remove('scrolled'); bt.classList.remove('show'); }
+});
+
+// ── MOBILE MENU ──
+function toggleMobileMenu() {
+  const h = document.getElementById('hamburger');
+  const m = document.getElementById('mobile-menu');
+  const o = document.getElementById('mobile-overlay');
+  h.classList.toggle('open');
+  m.classList.toggle('open');
+  o.classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('mobile-overlay').classList.remove('open');
+}
+
+// ── DARK MODE ──
+const darkBtn = document.getElementById('darkModeBtn');
+darkBtn.addEventListener('click', () => {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  darkBtn.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+});
+
+// ── AOS ANIMATION ──
+function initAOS() {
+  const items = document.querySelectorAll('[data-aos]');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('aos-animate'); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  items.forEach(el => obs.observe(el));
+}
+
+// ── COUNTER ANIMATION ──
+function animateCounters() {
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const target = parseInt(el.getAttribute('data-count'));
+    let current = 0;
+    const increment = target / 60;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = Math.round(current) + (target > 100 ? '+' : '');
+    }, 25);
+  });
+  document.querySelectorAll('[data-count-float]').forEach(el => {
+    const target = parseFloat(el.getAttribute('data-count-float'));
+    let current = 0;
+    const increment = target / 60;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = current.toFixed(1);
+    }, 25);
+  });
+}
+const statsObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { animateCounters(); statsObs.disconnect(); } });
+}, { threshold: 0.3 });
+const statsEl = document.querySelector('.stats-row');
+if (statsEl) statsObs.observe(statsEl);
+
+// ── ROOM FILTER ──
+function filterRoom(cat, btn) {
+  document.querySelectorAll('.room-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.room-card').forEach(card => {
+    if (cat === 'all' || card.getAttribute('data-category') === cat) {
+      card.style.display = 'block';
+      card.style.animation = 'fadeInUp 0.4s ease';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+// ── GALLERY FILTER ──
+function filterGallery(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    if (cat === 'all' || item.getAttribute('data-cat') === cat) {
+      item.style.display = 'block';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+
+// ── TESTIMONIALS SLIDER ──
+let currentSlide = 0;
+const totalSlides = 2;
+let sliderInterval = setInterval(() => changeSlide(1), 5000);
+function changeSlide(dir) {
+  currentSlide = (currentSlide + dir + totalSlides) % totalSlides;
+  updateSlider();
+  resetInterval();
+}
+function goSlide(idx) {
+  currentSlide = idx;
+  updateSlider();
+  resetInterval();
+}
+function updateSlider() {
+  document.getElementById('testi-track').style.transform = `translateX(-${currentSlide * 100}%)`;
+  document.querySelectorAll('.slider-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === currentSlide);
+  });
+}
+function resetInterval() {
+  clearInterval(sliderInterval);
+  sliderInterval = setInterval(() => changeSlide(1), 5000);
+}
+
+// ── FAQ ACCORDION ──
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const answer = item.querySelector('.faq-answer');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.faq-answer').style.maxHeight = '0';
+  });
+  if (!isOpen) {
+    item.classList.add('open');
+    answer.style.maxHeight = answer.scrollHeight + 'px';
+  }
+}
+
+// ── BOOKING FORM ──
+function submitBooking() {
+  const nama = document.getElementById('f-nama').value.trim();
+  const wa = document.getElementById('f-wa').value.trim();
+  const checkin = document.getElementById('f-checkin').value;
+  const checkout = document.getElementById('f-checkout').value;
+  const kamar = document.getElementById('f-kamar').value;
+  const tamu = document.getElementById('f-tamu').value;
+  const catatan = document.getElementById('f-catatan').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  if (!nama || !wa || !checkin || !checkout || !kamar) {
+    alert('Mohon lengkapi semua field yang wajib diisi (*)');
+    return;
+  }
+  const msg = `*BOOKING GRAND AMELIA HOMESTAY*\n\n` +
+    `👤 Nama: ${nama}\n` +
+    `📱 WhatsApp: ${wa}\n` +
+    (email ? `📧 Email: ${email}\n` : '') +
+    `📅 Check In: ${checkin}\n` +
+    `📅 Check Out: ${checkout}\n` +
+    `🏨 Kamar: ${kamar}\n` +
+    `👥 Tamu: ${tamu}\n` +
+    (catatan ? `📝 Catatan: ${catatan}\n` : '') +
+    `\nTerima kasih, mohon konfirmasi ketersediaan kamar.`;
+  const waNumber = '62823xxxxxxxx';
+  window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+  document.getElementById('booking-form').style.display = 'none';
+  document.querySelector('.btn-submit').style.display = 'none';
+  document.querySelector('.form-note').style.display = 'none';
+  document.getElementById('form-success').style.display = 'block';
+}
+
+// ── ROOM BOOKING ──
+function bookRoom(roomName) {
+  document.getElementById('f-kamar').value = roomName;
+  document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+}
+function detailRoom(name) {
+  alert(`Detail ${name}\n\nSilakan hubungi kami melalui WhatsApp untuk informasi lengkap tentang ${name}.\n\nKlik OK untuk lanjut.`);
+}
+
+// ── HERO SEARCH ──
+function searchRoom() {
+  const ci = document.getElementById('s-checkin').value;
+  const co = document.getElementById('s-checkout').value;
+  const tamu = document.getElementById('s-tamu').value;
+  if (ci) document.getElementById('f-checkin').value = ci;
+  if (co) document.getElementById('f-checkout').value = co;
+  if (tamu) document.getElementById('f-tamu').value = tamu;
+  document.getElementById('rooms').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ── YOUTUBE ──
+function openYoutube() {
+  window.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ', '_blank');
+}
+
+// ── SET DEFAULT DATES ──
+const today = new Date();
+const tomorrow = new Date(today); tomorrow.setDate(tomorrow.getDate() + 1);
+const dayAfter = new Date(today); dayAfter.setDate(dayAfter.getDate() + 2);
+const fmt = d => d.toISOString().split('T')[0];
+document.getElementById('s-checkin').value = fmt(tomorrow);
+document.getElementById('s-checkout').value = fmt(dayAfter);
+document.getElementById('f-checkin').min = fmt(today);
+document.getElementById('f-checkout').min = fmt(tomorrow);
+</script>
+</body>
+</html>
